@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Image Compression Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Adaptive Image Compression Studio</h1>
+      <p>Experiment with quantization and chroma subsampling to visualize quality, PSNR, and size tradeoffs.</p>
+
+      <label>
+        Quality
+        <input id="quality" type="range" min="5" max="95" value="62" />
+        <span id="qualityValue" class="value"></span>
+      </label>
+
+      <label>
+        Chroma Subsampling
+        <select id="subsampling">
+          <option value="444">4:4:4 (none)</option>
+          <option value="422">4:2:2</option>
+          <option value="420" selected>4:2:0</option>
+        </select>
+      </label>
+
+      <label>
+        Block Size
+        <input id="blockSize" type="range" min="4" max="16" step="4" value="8" />
+        <span id="blockSizeValue" class="value"></span>
+      </label>
+
+      <div class="actions">
+        <button id="regenerate">Regenerate Source</button>
+        <button id="compress">Compress</button>
+      </div>
+
+      <article id="metrics" class="card"></article>
+    </section>
+
+    <section class="workspace">
+      <article class="card">
+        <h2>Original</h2>
+        <canvas id="original"></canvas>
+      </article>
+      <article class="card">
+        <h2>Compressed</h2>
+        <canvas id="compressed"></canvas>
+      </article>
+      <article class="card full">
+        <h2>Error Heatmap</h2>
+        <canvas id="heatmap"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
